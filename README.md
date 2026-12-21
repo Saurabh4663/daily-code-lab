@@ -1,7 +1,7 @@
 # Daily Code Lab
 [![Practice checks](https://github.com/Saurabh4663/daily-code-lab/actions/workflows/check.yml/badge.svg)](https://github.com/Saurabh4663/daily-code-lab/actions/workflows/check.yml)
 
-A notebook for working through algorithms, SQL queries and machine learning concepts. Each exercise pairs a small implementation with a test that would catch a plausible mistake.
+Three ways to practice reasoning about edge cases, with runnable examples in **C++14, SQLite and Python**. Each exercise pairs an implementation with a test that catches a specific mistake.
 
 [30-day practice plan](PLAN.md) · [Learning log](LOG.md) · [Test results](https://github.com/Saurabh4663/daily-code-lab/actions)
 
@@ -13,14 +13,21 @@ A notebook for working through algorithms, SQL queries and machine learning conc
 | SQL · Aggregation | [Shop completion rates](sql/aggregation/completion.sql) | Does a shop with no orders show up as 0%? |
 | Python · Classification | [Precision and recall](python/metrics/precision_recall.py) | What does precision mean if the model never predicts positive? |
 
-## First exercise · 10 minutes
+## Worked example · zero orders versus zero deliveries
 
-Trace the C++ window for `[4, 7, 4, 9, 7, 2]`. Predict the longest run before executing it. Work out which IDs appear in that run.
+Two shops can have zero deliveries for different reasons. The [SQL query](sql/aggregation/completion.sql) keeps both shops in the result and the [test fixture](test_lab.py) checks the difference.
 
-1. Open the [C++ file](cpp/sliding-window/unique_run.cpp) and find the list named `cases`.
-2. Add a row with your predicted result, following the existing examples.
-3. Commit your change and check the Actions result. If it fails, trace the two occurrences of 7.
-4. Record what changed in [the log](LOG.md). Explain your reasoning in your own words.
+| Shop | Orders | Delivered | Completion |
+| --- | ---: | ---: | ---: |
+| Lotus | 3 | 2 | 66.7% |
+| Mint | 0 | 0 | NULL |
+| Lotus | 1 | 0 | 0.0% |
+
+Mint has no denominator. Reporting 0% would make it look like the second Lotus shop, which received an order and failed to deliver it. The two Lotus rows also catch a grouping error. Shops with the same name must remain separate.
+
+## Try the sliding window
+
+Trace `[4, 7, 4, 9, 7, 2]` by hand. Predict the longest run of distinct IDs, add it to `cases` in the [C++ exercise](cpp/sliding-window/unique_run.cpp) and run the checks below. If your result differs, inspect where the left boundary moves when 7 appears again.
 
 ## Run the checks
 
