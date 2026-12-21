@@ -1,0 +1,25 @@
+name: Practice checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python and SQLite
+        run: python -m unittest discover -v
+      - name: C++ exercises
+        run: |
+          set -euo pipefail
+          find cpp -type f -name '*.cpp' -print0 | while IFS= read -r -d '' file; do
+            echo "$file"
+            g++ -std=c++14 -Wall -Wextra -pedantic "$file" -o "$RUNNER_TEMP/example"
+            "$RUNNER_TEMP/example"
+          done
