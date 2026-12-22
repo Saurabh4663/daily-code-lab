@@ -4,7 +4,7 @@ Start anywhere. Check a box after you can explain the result and have tested you
 
 ## Week 1 · Small changes to the starter examples
 
-- [ ] 01 · Trace the [first exercise](README.md#first-exercise--10-minutes) and add a C++ test.
+- [x] 01 · Trace the [first exercise](README.md#try-the-sliding-window) and add a C++ test.
 - [ ] 02 · Find the shortest input that fails if the left boundary is allowed to move backwards. Explain it with a table.
 - [ ] 03 · Add a shop with one successful order to the SQL test and check its percentage.
 - [ ] 04 · Compare COUNT(*) with COUNT(o.id) for the shop without orders. Explain the difference.
